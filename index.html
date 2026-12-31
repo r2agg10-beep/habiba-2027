@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>H ♥ M — داخل السنة معاكي</title>
+  <meta name="description" content="مفاجآت السنة الجديدة لـ حبيبة مجدي" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="skyCanvas" aria-hidden="true"></canvas>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <div id="lanternLayer" class="lantern-layer" aria-hidden="true"></div>
+
+  <button id="soundToggle" class="sound-toggle" type="button" aria-label="تشغيل أو إيقاف النغمة">
+    <span class="sound-icon">♪</span>
+    <span id="soundLabel" class="sound-label">نغمة هادية</span>
+  </button>
+
+  <main class="page">
+    <!-- الكارت الافتتاحي المطلوب -->
+    <section class="hero" id="top">
+      <div class="hero-card">
+        <div class="monogram" dir="ltr">H <span>♥</span> M</div>
+        <p class="hero-kicker">أهلاً بأحلى بداية · 2027</p>
+
+        <h1 class="hero-statement">
+          داخل السنة الجديدة وأخيراً لقيت إن اللي أنا عايزه كله كان فيكي
+        </h1>
+
+        <p class="hero-sub">
+          يا حبيبة، مهما لفيت ومهما دورت… إنتي الإجابة والهدية والراحة اللي كنت بدور عليها من زمان.
+        </p>
+
+        <div class="hero-photo-strip">
+          <img src="https://cdn.jsdelivr.net/gh/r2agg10-beep/habiba-hm@main/assets/hm-moon.jpg" alt="قمر M و H" />
+          <img src="https://cdn.jsdelivr.net/gh/r2agg10-beep/habiba-hm@main/assets/hm-plush.jpg" alt="H و M" />
+          <img src="https://cdn.jsdelivr.net/gh/r2agg10-beep/habiba-hm@main/assets/hm-forever.jpg" alt="Forever" />
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn-gold" id="openSurprisesBtn">
+            <span>افتحي مفاجآتك</span>
+            <span>✦</span>
+          </button>
+          <button type="button" class="btn-outline" id="rainBtn">
+            مطر نجوم وقلوب ♥
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="content-wrap" id="surprisesStart">
+
+      <!-- المفاجأة 1: كارت الخربشة -->
+      <section class="card-section reveal">
+        <div class="sec-head">
+          <span class="sec-tag">مفاجأة 1 · امسحي الدهب</span>
+          <h2>كارت سري مستخبي ليكي</h2>
+          <p>حركي صباعك أو الماوس على المربع الدهبي وشوفي اللي جواه</p>
+        </div>
+
+        <div class="scratch-box">
+          <div class="scratch-under">
+            <span class="scratch-emoji">✦ ♥ ✦</span>
+            <h3>لو هبدأ الدنيا من أول وجديد</h3>
+            <p>
+              مش هغير أي حاجة… غير إني كنت ألاقيكي بدري شوية يا حبيبة.
+              كل اللي جاي في السنة دي، أجمل ما فيه إنك فيه.
+            </p>
+          </div>
+          <canvas id="scratchCanvas" class="scratch-canvas" aria-label="امسحي لإظهار الرسالة"></canvas>
+        </div>
+        <div class="center-action">
+          <button type="button" class="btn-outline btn-sm" id="resetScratchBtn">غطيه تاني ↻</button>
+        </div>
+      </section>
+
+      <!-- المفاجأة 2: 3 صناديق هدايا -->
+      <section class="card-section reveal">
+        <div class="sec-head">
+          <span class="sec-tag">مفاجأة 2 · دوسي على كل هدية</span>
+          <h2>3 صناديق مخصوص عشانك</h2>
+        </div>
+
+        <div class="gifts-grid" id="giftsGrid"></div>
+      </section>
+
+      <!-- المفاجأة 3: عجلة المفاجآت -->
+      <section class="card-section reveal">
+        <div class="sec-head">
+          <span class="sec-tag">مفاجأة 3 · عجلة الحظ</span>
+          <h2>لفي العجلة وخدي هديتك</h2>
+          <p>اللي تقف عليه العجلة هينزللك كـ هدية مني ليكي ♥</p>
+        </div>
+
+        <div class="wheel-stage">
+          <div class="wheel-pointer" aria-hidden="true">▼</div>
+          <canvas id="wheelCanvas" width="320" height="320"></canvas>
+        </div>
+
+        <div class="center-action">
+          <button type="button" class="btn-gold" id="spinBtn">
+            <span>لفي العجلة</span>
+            <span>✦</span>
+          </button>
+        </div>
+
+        <p class="wheel-result" id="wheelResult" aria-live="polite"></p>
+      </section>
+
+      <!-- المفاجأة 4: دفتر الكوبونات -->
+      <section class="card-section reveal">
+        <div class="sec-head">
+          <span class="sec-tag">مفاجأة 4 · كوبونات حب</span>
+          <h2>تذاكر تقدري تستخدميها في أي وقت</h2>
+          <p>دوسي على أي كوبون عشان تختميه لنفسك</p>
+        </div>
+
+        <div class="coupons-grid" id="couponsGrid"></div>
+      </section>
+
+      <!-- المفاجأة 5: فانوس الأمنيات في السما -->
+      <section class="card-section reveal">
+        <div class="sec-head">
+          <span class="sec-tag">مفاجأة 5 · طيري أمنيتك للسما</span>
+          <h2>فانوس للسنة الجديدة</h2>
+          <p>اكتبي أي أمنية نفسك تتحقق ليكي أو لينا وطيّريها في السما</p>
+        </div>
+
+        <div class="lantern-card">
+          <div class="lantern-input-row">
+            <input
+              id="wishInput"
+              type="text"
+              maxlength="120"
+              placeholder="اكتبي أمنيتك هنا..."
+            />
+            <button type="button" class="btn-gold" id="releaseLanternBtn">
+              طيري الفانوس ✨
+            </button>
+          </div>
+          <div class="quick-wishes">
+            <button type="button" class="wish-chip" data-wish="نفضل سوا في خير ورضا">نفضل سوا في خير</button>
+            <button type="button" class="wish-chip" data-wish="ربنا يطمن قلبي وقلبك دايماً">راحة بال لينا</button>
+            <button type="button" class="wish-chip" data-wish="بيتنا يجمعنا قريب">بيتنا يجمعنا قريب</button>
+          </div>
+          <ul class="saved-wishes" id="savedWishes"></ul>
+        </div>
+      </section>
+
+      <!-- الختام -->
+      <section class="card-section reveal finale">
+        <div class="finale-card">
+          <img src="https://cdn.jsdelivr.net/gh/r2agg10-beep/habiba-hm@main/assets/hm-beach.jpg" alt="H و M على البحر" class="finale-img" />
+          <p class="finale-kicker">مش احتفال براس السنة…</p>
+          <h2>ده احتفال إن السنة الجديدة جاية وإنتي لسه أغلى حد في حياتي</h2>
+          <p class="finale-text">
+            ربنا يخليكي ليا يا حبيبة، ويجعل كل يوم جاي أهدى وأحلى من اللي قبله، وتفضلي دايماً بنتي وحبيبتي والاختيار الأول والأخير.
+          </p>
+          <button type="button" class="btn-gold btn-lg" id="bigFinaleBtn">
+            احتفلي معايا تحت النجوم ✦
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p>إلى <strong>حبيبة مجدي</strong></p>
+      <p class="footer-sub" dir="ltr">H ♥ M · 2027</p>
+    </footer>
+  </main>
+
+  <!-- مودال نتيجة المفاجأة -->
+  <div id="infoModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="إغلاق">×</button>
+      <div class="modal-icon" id="infoModalIcon">✦</div>
+      <h3 id="infoModalTitle"></h3>
+      <p id="infoModalBody"></p>
+      <button type="button" class="btn-gold btn-sm" id="modalOkBtn">حلو أوي ♥</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
